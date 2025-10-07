@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هوش مصنوعی‌های مفید - فن‌آموز زرین</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* کپی استایل‌های اصلی از index.html - فقط بخش‌های لازم */
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #F5F7FA;
+            color: #212121;
+            line-height: 1.6;
+        }
+        :root {
+            --primary-color: #0288D1;
+            --accent-color: #26A69A;
+            --glass-bg-light: rgba(2, 136, 209, 0.15);
+            --glass-border-light: rgba(255, 255, 255, 0.3);
+            --shadow-light: rgba(0,0,0,0.1);
+            --blur-amount: 8px;
+        }
+        .dark-mode { background-color: #37474F; color: white; }
+        .ai-glass-card {
+            background: var(--glass-bg-light);
+            backdrop-filter: blur(var(--blur-amount));
+            border: 1px solid var(--glass-border-light);
+            border-radius: 24px;
+            padding: 2rem;
+            margin: 1rem 0;
+            box-shadow: 0 8px 32px var(--shadow-light);
+        }
+        .ai-tool-link {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: inherit;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+        .ai-tool-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(-8px);
+            border-color: var(--accent-color);
+        }
+        .ai-challenge-box {
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            color: white;
+        }
+        .ai-section-bg {
+            background: linear-gradient(135deg, rgba(2, 136, 209, 0.05) 0%, rgba(38, 166, 154, 0.05) 50%);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+        }
+        /* Welcome Notification Styles */
+        .welcome-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 34, 68, 0.3);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.4s ease-in-out;
+            max-width: 300px;
+            text-align: center;
+        }
+        .welcome-notification.show {
+            transform: translateX(0);
+        }
+        .welcome-notification .close-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .welcome-notification .close-btn:hover {
+            opacity: 1;
+        }
+        .support-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+        }
+        .support-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Welcome Notification -->
+    <div class="welcome-notification" id="welcome-notification">
+        <button class="close-btn" onclick="closeNotification()">&times;</button>
+        <h4 style="margin: 0 0 8px 0; font-size: 16px;"><i class="fas fa-robot ml-2"></i>سلام دوست من!</h4>
+        <p style="margin: 0 0 12px 0; font-size: 14px;">به وبسایت هوش مصنوعی‌های مفید خوش آمدید!</p>
+        <a href="https://wa.me/989372565994?text=سلام! از صفحه هوش مصنوعی سایتتون تماس می‌گیرم." class="support-btn">
+            <i class="fas fa-headset ml-2"></i>ارتباط با پشتیبانی
+        </a>
+    </div>
+
+    <!-- Header ساده برای صفحه AI -->
+    <header class="bg-gradient-to-r from-blue-600 to-green-500 text-white py-4 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-white font-bold">
+                <i class="fas fa-arrow-right ml-2"></i>بازگشت به خانه
+            </a>
+            <h1 class="text-2xl font-bold">هوش مصنوعی‌های مفید</h1>
+            <div></div> <!-- خالی برای بالانس -->
+        </div>
+    </header>
+
+    <!-- محتوای هوش مصنوعی (کپی از قبل) -->
+    <section class="py-20 px-4">
+        <div class="container mx-auto">
+            <div class="ai-section-bg">
+                <h2 class="text-4xl font-bold text-center mb-16" style="color: #0288D1;">
+                    <i class="fas fa-robot ml-3 text-5xl" style="color: #26A69A;"></i>
+                    هوش مصنوعی‌های مفید
+                </h2>
+                
+                <!-- Image Generation Section -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold mb-10 text-center" style="color: #26A69A;">
+                        <i class="fas fa-image ml-2"></i>
+                        عکس‌سازی (Image Generation)
+                    </h3>
+                    
+                    <div class="grid lg:grid-cols-2 xl:grid-cols-3 gap-8">
+                        <!-- General AI Tools -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-brain ml-2" style="color: #26A69A;"></i>
+                                ابزارهای عمومی
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Gemini Nano</div>
+                                            <div class="text-sm opacity-70">مدل سبک گوگل برای متن، تصویر و خلاصه آفلاین روی گوشی</div>
+                                        </div>
+                                        <i class="fab fa-google text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://krea.ai/apps/edit/nano-banana-edit" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Nano Banana (Krea.ai)</div>
+                                            <div class="text-sm opacity-70">ویرایش تصویر با Gemini 2.5 Flash (حذف اشیا، تغییر بک‌گراند)</div>
+                                        </div>
+                                        <i class="fas fa-edit text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Professional Tools -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-palette ml-2" style="color: #26A69A;"></i>
+                                ابزارهای حرفه‌ای
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://midjourney.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Midjourney</div>
+                                            <div class="text-sm opacity-70">تولید تصاویر هنری با کیفیت بالا از متن</div>
+                                        </div>
+                                        <i class="fas fa-paint-brush text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://openai.com/dall-e" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">DALL-E 3</div>
+                                            <div class="text-sm opacity-70">ژنراتور OpenAI برای تصاویر واقع‌گرایانه</div>
+                                        </div>
+                                        <i class="fas fa-magic text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://stability.ai" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Stable Diffusion</div>
+                                            <div class="text-sm opacity-70">مدل متن‌باز برای تولید و ویرایش تصاویر</div>
+                                        </div>
+                                        <i class="fas fa-code-branch text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://firefly.adobe.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Adobe Firefly</div>
+                                            <div class="text-sm opacity-70">ادغام با فتوشاپ برای ویرایش حرفه‌ای</div>
+                                        </div>
+                                        <i class="fab fa-adobe text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Specialized Tools -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-tools ml-2" style="color: #26A69A;"></i>
+                                ابزارهای تخصصی
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://aitestkitchen.withgoogle.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">ImageFX (Google)</div>
+                                            <div class="text-sm opacity-70">ابزار گوگل برای تصاویر واقعی و سریع</div>
+                                        </div>
+                                        <i class="fab fa-google text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://ideogram.ai" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Ideogram</div>
+                                            <div class="text-sm opacity-70">تولید لوگو و پوستر با تمرکز روی متن</div>
+                                        </div>
+                                        <i class="fas fa-font text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://leonardo.ai" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">LeonardoAI</div>
+                                            <div class="text-sm opacity-70">تولید هنر سفارشی با مدل‌های متنوع</div>
+                                        </div>
+                                        <i class="fas fa-user-astronaut text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://reve.art" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Reve</div>
+                                            <div class="text-sm opacity-70">ژنراتور سریع با ویرایش پیشرفته</div>
+                                        </div>
+                                        <i class="fas fa-bolt text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://shutterstock.com/ai-image-generator" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Shutterstock AI</div>
+                                            <div class="text-sm opacity-70">تصاویر استوک با AI، ادغام حرفه‌ای</div>
+                                        </div>
+                                        <i class="fas fa-camera text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://grok.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Grok Image Gen</div>
+                                            <div class="text-sm opacity-70">تولید تصاویر از متن با جستجوی واقعی‌زمان (xAI)</div>
+                                        </div>
+                                        <i class="fas fa-search text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Challenge Box for Image Generation -->
+                    <div class="ai-challenge-box">
+                        <div class="relative z-10">
+                            <h4 class="text-xl font-bold mb-3 flex items-center">
+                                <i class="fas fa-trophy ml-2"></i>
+                                چالش آموزشی هفتگی
+                            </h4>
+                            <p class="text-lg">
+                                طراحی یک لوگو آموزشی با استفاده از Ideogram و به اشتراک‌گذاری نتیجه در گروه.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Generation Section -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold mb-10 text-center" style="color: #26A69A;">
+                        <i class="fas fa-code ml-2"></i>
+                        کدسازی (Code Generation)
+                    </h3>
+                    
+                    <div class="grid lg:grid-cols-2 xl:grid-cols-3 gap-8">
+                        <!-- IDE & Editors -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-laptop-code ml-2" style="color: #26A69A;"></i>
+                                محیط‌های توسعه
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">GitHub Copilot</div>
+                                            <div class="text-sm opacity-70">پیشنهاد کد واقعی‌زمان در VS Code</div>
+                                        </div>
+                                        <i class="fab fa-github text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://cursor.sh" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Cursor</div>
+                                            <div class="text-sm opacity-70">IDE با AI برای نوشتن و ویرایش کد سریع</div>
+                                        </div>
+                                        <i class="fas fa-mouse-pointer text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://windsurf.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Windsurf</div>
+                                            <div class="text-sm opacity-70">IDE بومی AI برای توسعه سریع</div>
+                                        </div>
+                                        <i class="fas fa-wind text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://zed.dev" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Zed</div>
+                                            <div class="text-sm opacity-70">ویرایشگر سریع با ادغام AI برای تیم‌ها</div>
+                                        </div>
+                                        <i class="fas fa-bolt text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- AI Assistants -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-robot ml-2" style="color: #26A69A;"></i>
+                                دستیارهای هوشمند
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Claude Code</div>
+                                            <div class="text-sm opacity-70">استدلال پیچیده برای پروژه‌های بزرگ کدنویسی</div>
+                                        </div>
+                                        <i class="fas fa-brain text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://tabnine.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Tabnine</div>
+                                            <div class="text-sm opacity-70">تکمیل کد امن با پشتیبانی ۳۰+ زبان</div>
+                                        </div>
+                                        <i class="fas fa-shield-alt text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://aws.amazon.com/q/developer" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Amazon Q Developer</div>
+                                            <div class="text-sm opacity-70">ابزار AWS برای دیباگ و کد ابری</div>
+                                        </div>
+                                        <i class="fab fa-aws text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://aider.chat" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Aider</div>
+                                            <div class="text-sm opacity-70">ابزار خط‌فرمانی برای ویرایش کد با AI</div>
+                                        </div>
+                                        <i class="fas fa-terminal text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Development Platforms -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-cloud ml-2" style="color: #26A69A;"></i>
+                                پلتفرم‌های توسعه
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://bolt.new" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Bolt</div>
+                                            <div class="text-sm opacity-70">تولید اپ کامل از پرامپت‌های ساده</div>
+                                        </div>
+                                        <i class="fas fa-rocket text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://replit.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Replit</div>
+                                            <div class="text-sm opacity-70">محیط آنلاین کدنویسی با AI برای مبتدیان</div>
+                                        </div>
+                                        <i class="fas fa-play text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Challenge Box for Code Generation -->
+                    <div class="ai-challenge-box">
+                        <div class="relative z-10">
+                            <h4 class="text-xl font-bold mb-3 flex items-center">
+                                <i class="fas fa-trophy ml-2"></i>
+                                چالش آموزشی هفتگی
+                            </h4>
+                            <p class="text-lg">
+                                نوشتن یک اسکریپت ساده با GitHub Copilot برای مدیریت داده‌ها و آزمایش آن.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Generation Section -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold mb-10 text-center" style="color: #26A69A;">
+                        <i class="fas fa-pen-fancy ml-2"></i>
+                        تولید محتوا (Content Generation)
+                    </h3>
+                    
+                    <div class="grid lg:grid-cols-2 xl:grid-cols-3 gap-8">
+                        <!-- Marketing & SEO Tools -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-chart-line ml-2" style="color: #26A69A;"></i>
+                                بازاریابی و SEO
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://jasper.ai" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Jasper</div>
+                                            <div class="text-sm opacity-70">محتوای بازاریابی و بلاگ با SEO</div>
+                                        </div>
+                                        <i class="fas fa-magic text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://copy.ai" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Copy.ai</div>
+                                            <div class="text-sm opacity-70">کپی، ایمیل و پست‌های اجتماعی سریع</div>
+                                        </div>
+                                        <i class="fas fa-copy text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://writesonic.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Writesonic</div>
+                                            <div class="text-sm opacity-70">ابزار SEO برای محتوای بلند</div>
+                                        </div>
+                                        <i class="fas fa-search text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://surferseo.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Surfer SEO</div>
+                                            <div class="text-sm opacity-70">بهینه‌سازی محتوا برای گوگل</div>
+                                        </div>
+                                        <i class="fab fa-google text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Writing & Blog Tools -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-edit ml-2" style="color: #26A69A;"></i>
+                                نوشتن و بلاگ
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://rytr.me" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Rytr</div>
+                                            <div class="text-sm opacity-70">محتوای ساختاریافته با هدایت AI</div>
+                                        </div>
+                                        <i class="fas fa-pen text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://gravitywrite.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">GravityWrite</div>
+                                            <div class="text-sm opacity-70">بلاگ و لندینگ پیج با یک‌کلیک</div>
+                                        </div>
+                                        <i class="fas fa-feather-alt text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Video & Multimedia -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-video ml-2" style="color: #26A69A;"></i>
+                                ویدیو و چندرسانه‌ای
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://canva.com/magic-studio" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Canva Magic Studio</div>
+                                            <div class="text-sm opacity-70">طراحی گرافیکی، ویدیو و متن با AI – عالی برای مبتدیان</div>
+                                        </div>
+                                        <i class="fas fa-palette text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://descript.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Descript</div>
+                                            <div class="text-sm opacity-70">ویرایش ویدیو/پادکست با متن و تولید صدا</div>
+                                        </div>
+                                        <i class="fas fa-microphone text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://synthesia.io" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Synthesia</div>
+                                            <div class="text-sm opacity-70">ویدیوهای آموزشی با آواتارهای AI</div>
+                                        </div>
+                                        <i class="fas fa-user-circle text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://lumen5.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Lumen5</div>
+                                            <div class="text-sm opacity-70">تبدیل متن به ویدیوهای اجتماعی</div>
+                                        </div>
+                                        <i class="fas fa-film text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Challenge Box for Content Generation -->
+                    <div class="ai-challenge-box">
+                        <div class="relative z-10">
+                            <h4 class="text-xl font-bold mb-3 flex items-center">
+                                <i class="fas fa-trophy ml-2"></i>
+                                چالش آموزشی هفتگی
+                            </h4>
+                            <p class="text-lg">
+                                ایجاد یک پست آموزشی با Jasper و بهینه‌سازی آن برای جستجو.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Language Learning Section -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold mb-10 text-center" style="color: #26A69A;">
+                        <i class="fas fa-language ml-2"></i>
+                        یادگیری زبان (Language Learning)
+                    </h3>
+                    
+                    <div class="grid lg:grid-cols-2 xl:grid-cols-3 gap-8">
+                        <!-- Conversation Practice -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-comments ml-2" style="color: #26A69A;"></i>
+                                تمرین مکالمه
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://languatalk.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Langua</div>
+                                            <div class="text-sm opacity-70">معلم AI برای مکالمه و فیدبک واقعی‌زمان</div>
+                                        </div>
+                                        <i class="fas fa-chalkboard-teacher text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://univerbal.app" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Univerbal</div>
+                                            <div class="text-sm opacity-70">اپ مکالمه با AI برای انگلیسی</div>
+                                        </div>
+                                        <i class="fas fa-mobile-alt text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://gliglish.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Gliglish</div>
+                                            <div class="text-sm opacity-70">تمرین speaking در سناریوهای واقعی</div>
+                                        </div>
+                                        <i class="fas fa-microphone-alt text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://chat.openai.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">ChatGPT Voice</div>
+                                            <div class="text-sm opacity-70">تمرین مکالمه با GPT-4o، رایگان</div>
+                                        </div>
+                                        <i class="fas fa-robot text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Pronunciation & Grammar -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-volume-up ml-2" style="color: #26A69A;"></i>
+                                تلفظ و گرامر
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://talktutor.ai" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">TalkTutor AI</div>
+                                            <div class="text-sm opacity-70">فیدبک صوتی برای تلفظ و گرامر</div>
+                                        </div>
+                                        <i class="fas fa-headphones text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://elsaspeak.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Elsa Speak</div>
+                                            <div class="text-sm opacity-70">تمرکز روی تلفظ با AI</div>
+                                        </div>
+                                        <i class="fas fa-bullhorn text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Learning Platforms -->
+                        <div class="ai-glass-card">
+                            <h4 class="text-xl font-bold mb-6 flex items-center" style="color: #0288D1;">
+                                <i class="fas fa-graduation-cap ml-2" style="color: #26A69A;"></i>
+                                پلتفرم‌های یادگیری
+                            </h4>
+                            <div class="space-y-3">
+                                <a href="https://duolingo.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Duolingo</div>
+                                            <div class="text-sm opacity-70">درس‌های بازی‌وار با AI (۱۴۸ دوره)</div>
+                                        </div>
+                                        <i class="fas fa-gamepad text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://justlearn.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Just Learn</div>
+                                            <div class="text-sm opacity-70">پلتفرم ۲۴/۷ برای ۱۵+ زبان، شامل انگلیسی</div>
+                                        </div>
+                                        <i class="fas fa-clock text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://babbel.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Babbel</div>
+                                            <div class="text-sm opacity-70">درس‌های تعاملی برای مبتدیان</div>
+                                        </div>
+                                        <i class="fas fa-book-open text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                                <a href="https://memrise.com" target="_blank" rel="noopener noreferrer" class="ai-tool-link">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-semibold">Memrise</div>
+                                            <div class="text-sm opacity-70">فلش‌کارت‌های AI برای واژگان</div>
+                                        </div>
+                                        <i class="fas fa-brain text-xl opacity-60"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // نمایش نوتیفیکیشن خوش‌آمدگویی
+        window.addEventListener('load', function() {
+            const notification = document.getElementById('welcome-notification');
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 500); // ۰.۵ ثانیه تاخیر برای لود صفحه
+
+            // خودکار محو بعد از ۵ ثانیه
+            setTimeout(() => {
+                closeNotification();
+            }, 5000);
+        });
+
+        function closeNotification() {
+            const notification = document.getElementById('welcome-notification');
+            notification.classList.remove('show');
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 400);
+        }
+    </script>
+</body>
+</html>
